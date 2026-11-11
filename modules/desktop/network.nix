@@ -5,7 +5,7 @@
     "pnpm-9.15.9"
   ];
   environment.systemPackages = with pkgs; [
-    clash-verge-rev
+    # clash-verge-rev 由下面的 programs.clash-verge 安装，不用重复列
     mihomo
   ];
   programs.clash-verge = {

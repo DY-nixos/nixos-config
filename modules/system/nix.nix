@@ -2,14 +2,15 @@
 
 {
   nix.settings = {
-    trusted-users = [ "root" "dy" ];
+    trusted-users = [ "dy" ];
     experimental-features = [ "nix-command" "flakes" ];
     substituters = [
-      "https://mirrors.ustc.edu.cn/nix-channels/store"
-      "https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
-      "https://cache.nixos.org/"
+      "https://mirror.sjtu.edu.cn/nix-channels/store"
+      #"https://mirrors.ustc.edu.cn/nix-channels/store"
+      #"https://mirrors.tuna.tsinghua.edu.cn/nix-channels/store"
+      #"https://cache.nixos.org/"
     ];
-    download-buffer-size = 134217728;
+    #download-buffer-size = 134217728;
     auto-optimise-store = true;
   };
 

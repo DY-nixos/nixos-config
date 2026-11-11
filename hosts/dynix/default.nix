@@ -6,7 +6,7 @@
     ../../modules/desktop
     ../../modules/gpu/amd.nix
 
-    ../../modules/apps/programs.nix
+    #../../modules/apps/programs.nix
     ../../modules/apps/default-browser.nix
     ../../modules/desktop/network.nix
 

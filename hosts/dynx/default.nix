@@ -5,8 +5,8 @@
     ../../modules/gpu/nvidia.nix
     ../../modules/system
     ../../modules/desktop
-    ../../modules/desktop/niri.nix
-    ../../modules/desktop/noctalia.nix
+    #../../modules/desktop/niri.nix
+    #../../modules/desktop/noctalia.nix
     ../../modules/desktop/network.nix
     
     ../../modules/apps/programs.nix
@@ -14,21 +14,22 @@
     ../../modules/apps/blender.nix
     ../../modules/apps/default-browser.nix
     ../../modules/apps/flatpak.nix
-    ../../modules/apps/opencode.nix
+    #../../modules/apps/opencode.nix
     ../../modules/apps/qBittorrent.nix
     ../../modules/apps/steam.nix
-
+    ../../modules/apps/dsh.nix
+    
     ./hardware.nix
     ./sops.nix
   ];
 
   networking.hostName = "dynx";
-
+  
   nixpkgs.config.android_sdk.accept_license = true;
-
-  boot.kernelParams = [ "usbcore.autosuspend=-1" "quiet" ];
-  boot.consoleLogLevel = 3;
-  boot.initrd.verbose = false;
+  
+  boot.kernelParams = [ "usbcore.autosuspend=-1" ];
+  #boot.kernelParams = [ "usbcore.autosuspend=-1" "quiet" ];
+  #boot.consoleLogLevel = 3;
 
   boot.loader.grub.extraEntries = ''
     menuentry "Windows" {

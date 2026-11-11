@@ -1,6 +1,8 @@
-{ config, ... }:
+{ config, lib, pkgs, ... }:
 
 {
+   environment.systemPackages = with pkgs; [ sops ];
+
   # sops-nix 系统级配置（模块已由 flake.nix 中的 nixosModules.sops 提供）
   sops = {
     age.keyFile = "/var/lib/sops-nix/age/keys.txt";
@@ -18,8 +20,8 @@
     };
   };
 
-  # 把 token 暴露为 dy 的会话变量（引用系统级 secret 路径）
+  # 只暴露 secret 文件路径；fish 启动时会读取内容并设置真正的 GITHUB_TOKEN
   home-manager.users.dy.home.sessionVariables = {
-    GITHUB_TOKEN = config.sops.secrets.GITHUB_TOKEN.path;
+    GITHUB_TOKEN_FILE = config.sops.secrets.GITHUB_TOKEN.path;
   };
 }

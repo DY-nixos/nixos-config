@@ -348,3 +348,8 @@ require("noctalia").apply_theme()
 
 -- DMS Include Configs
 require("dms.cursor")
+require("dms.layout")
+require("dms.binds")
+require("dms.binds-user")
+require("dms.windowrules")
+require("dms.input")

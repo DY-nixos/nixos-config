@@ -8,13 +8,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     noctalia = {
-      #url = "github:noctalia-dev/noctalia-shell/v5.3.0";
       url = "github:noctalia-dev/noctalia";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     hyprland.url = "github:hyprwm/Hyprland";
     dms = {
-      #url = "github:AvengeMedia/DankMaterialShell/stable";
       url = "github:AvengeMedia/DankMaterialShell";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -22,9 +20,13 @@
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    deepseek-harness = {
+      url = "github:moraxyc/deepseek-harness.nix";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
-  outputs = { self, nixpkgs, home-manager, sops-nix, ... }@inputs:
+  outputs = { self, nixpkgs, home-manager, sops-nix, deepseek-harness, ... }@inputs:
   let
     lib = nixpkgs.lib;
 
@@ -32,6 +34,7 @@
       specialArgs = { inherit inputs; };
       modules = [
         sops-nix.nixosModules.sops
+        deepseek-harness.nixosModules.default
         hostModule
         home-manager.nixosModules.home-manager
         {

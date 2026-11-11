@@ -4,6 +4,10 @@
   programs.uwsm.enable = true;
   programs.dconf.enable = true;
 
+  programs.firefox.enable = true;
+  programs.vim.enable = true;
+  programs.git.enable = true;
+
   services.gvfs.enable = true;
   services.udisks2.enable = true;
   services.tumbler.enable = true;
