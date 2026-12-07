@@ -12,6 +12,7 @@
     ../../modules/apps/programs.nix
     ../../modules/apps/appimage.nix
     ../../modules/apps/blender.nix
+    #../../modules/apps/blender520.nix
     ../../modules/apps/default-browser.nix
     ../../modules/apps/flatpak.nix
     #../../modules/apps/opencode.nix

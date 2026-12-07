@@ -4,7 +4,8 @@
   environment.systemPackages = with pkgs; [
     
     baidupcs-go
-    pureref
+    #pureref
+    calibre
     # 系统监控
     #mission-center
   ];
